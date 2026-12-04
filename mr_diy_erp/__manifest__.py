@@ -7,6 +7,7 @@
     'depends': [
         'account',
         'purchase',
+        'sale',
         'fleet',
         'hr',
         'hr_attendance',
