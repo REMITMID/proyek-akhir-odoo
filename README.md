@@ -108,10 +108,10 @@ HTTP service (werkzeug) running on ... 8069
 ---
 
 ### 6. Impor Otomatis Data Master & Dashboard Sales (Rupiah)
-Setelah modul terpasang, jalankan 3 skrip otomatis yang sudah disediakan di folder `Code/`:
+Pastikan file `Data Departemen.xlsx` berada di folder yang sama dengan skrip di root repositori. Setelah modul terpasang, jalankan skrip dari folder root repositori:
 ```cmd
-cd C:\odoo
-call venv\Scripts\activate
+cd /d "path\ke\repo"
+call C:\odoo\venv\Scripts\activate
 
 REM 1. Impor data master (Vendor, Produk, Pegawai, Armada CDC, Payroll, BASK)
 python import_all_data.py
