@@ -108,10 +108,10 @@ HTTP service (werkzeug) running on ... 8069
 ---
 
 ### 6. Impor Otomatis Data Master & Dashboard Sales (Rupiah)
-Setelah modul terpasang, jalankan 3 skrip otomatis yang sudah disediakan di folder `Code/`:
+Setelah modul terpasang, buka terminal di **folder hasil clone repositori ini** (yang berisi `Data Departemen.xlsx` dan `Data-Data MR.DIY khusus Logistik.xlsx`), lalu jalankan skrip otomatis berikut secara berurutan menggunakan Python dari virtual environment Odoo (`C:\odoo\venv\Scripts\python.exe`):
 ```cmd
-cd C:\odoo
-call venv\Scripts\activate
+cd "path\ke\folder\repo"
+call C:\odoo\venv\Scripts\activate
 
 REM 1. Impor data master (Vendor, Produk, Pegawai, Armada CDC, Payroll, BASK)
 python import_all_data.py
@@ -119,8 +119,17 @@ python import_all_data.py
 REM 2. Impor data presensi, pelamar rekrutmen, dan lowongan karir
 python import_remaining_data.py
 
-REM 3. Setel currency IDR (Rp) dan generate dashboard transaksi penjualan
+REM 3. Setel mata uang IDR (Rp) & buat data sales dummy untuk dashboard
 python setup_dashboard_sales.py
+
+REM 4. Update negara vendor (Indonesia/China), impor PO real, & grafik Invoicing 6 bulan
+python setup_advanced_dashboards.py
+
+REM 5. Isi stok gudang & nilai valuasi persediaan (Inventory Value)
+python setup_inventory_valuation.py
+
+REM 6. Bersihkan tagihan demo lama & buat Vendor Bills, Refunds (BASK), dan Payments (Rp)
+python setup_vendor_bills_payments.py
 ```
 
 Setelah selesai, refresh browser (`Ctrl + F5`), dan seluruh sistem MR. DIY ERP sudah siap digunakan dengan data lengkap dan mata uang Rupiah (Rp)! 🎉

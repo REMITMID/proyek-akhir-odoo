@@ -1,3 +1,4 @@
+import os
 import sys
 import random
 from datetime import datetime, timedelta
@@ -9,7 +10,8 @@ from odoo import api, SUPERUSER_ID
 
 ODOO_CONF = r'C:\odoo\odoo.conf'
 DB_NAME = 'odoo'
-EXCEL_PATH = r'C:\Users\CYBORG\Downloads\Compressed\Artifak proyek akhir-20261118T145028Z-1-001\Artifak proyek akhir\Data Departemen.xlsx'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+EXCEL_PATH = os.path.join(BASE_DIR, 'Data Departemen.xlsx')
 
 def main():
     print("Memulai pembersihan dan pembuatan data Vendor Bills, Refunds, dan Payments MR. DIY...")
